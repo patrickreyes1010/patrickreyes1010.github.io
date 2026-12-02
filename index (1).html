@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jan Patrick Reyes – SFMC Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F4EF;color:#14161B;font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:#1E4FD8}a:hover{color:#16389E}
+a:focus-visible,button:focus-visible{outline:3px solid #1E4FD8;outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:600}
+pre{margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;color:#E8EAF0;overflow-x:auto;white-space:pre}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.list{margin:0;padding-left:20px;color:#3B414C}
+.list li{margin:0 0 8px}
+.tag{display:inline-block;font-size:13px;font-weight:500;padding:4px 12px;border-radius:999px;background:#EAE6DC;color:#14161B}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.btn-primary,.btn-primary:hover{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:10px;background:#1E4FD8;color:#fff;font-weight:600;text-decoration:none}
+.btn-primary:hover{background:#16389E}
+.btn-ghost,.btn-ghost:hover{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:10px;border:1px solid #14161B;color:#14161B;font-weight:600;text-decoration:none}
+.btn-ghost:hover{background:#EAE6DC}
+.btn-light,.btn-light:hover{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:10px;background:#fff;color:#14161B;font-weight:600;text-decoration:none}
+.link-light,.link-light:hover{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.link-light:focus-visible{outline-color:#fff}
+.tab{font-family:inherit;font-size:14px;font-weight:500;padding:0 18px;min-height:44px;border:1px solid #CFCABD;background:#fff;color:#14161B;border-radius:999px;cursor:pointer}
+.tab:hover{border-color:#14161B}
+.tab.on{background:#14161B;color:#fff;border-color:#14161B}
+table.grid{width:100%;border-collapse:collapse;font-size:14px}
+table.grid th{text-align:left;font-weight:600;padding:10px 12px;border-bottom:2px solid #14161B}
+table.grid td{padding:10px 12px;border-bottom:1px solid #DAD6CC;vertical-align:top}
+table.grid caption{text-align:left;font-size:14px;font-weight:600;padding:0 0 8px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:20px;padding-bottom:20px}
+nav{display:flex;flex-wrap:wrap;gap:0 22px}
+nav a{display:inline-block;padding:10px 0;font-size:15px;font-weight:500;text-decoration:none;color:#14161B}
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:48px;padding-bottom:80px}
+.hero h1{margin:0 0 20px;font-size:clamp(34px,5.5vw,56px);line-height:1.1;letter-spacing:-.02em}
+.hero p{margin:0 0 16px;max-width:560px;font-size:18px;color:#3B414C}
+.codecard{background:#11141B;border-radius:16px;padding:22px 24px}
+.codecard .cap{margin:0 0 14px;font-size:12px;color:#98A1B5}
+.band{border-top:1px solid #DAD6CC;border-bottom:1px solid #DAD6CC;background:#fff}
+h2{font-size:34px;line-height:1.15;letter-spacing:-.01em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{padding:20px 22px;border:1px solid #DAD6CC;border-radius:14px;background:#F6F4EF}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;font-size:15px;color:#3B414C}
+article{margin:0 0 32px;padding:32px;background:#fff;border:1px solid #DAD6CC;border-radius:18px}
+article .num{margin:0;font-size:13px;color:#4B515C}
+article h3{margin:6px 0 20px;font-size:28px;line-height:1.2}
+article h4{margin:0 0 6px;font-size:16px;font-weight:600}
+article p.t{margin:0 0 20px;color:#3B414C}
+.cols{display:flex;flex-wrap:wrap;gap:32px}
+.cols>.l{flex:1 1 320px;min-width:0}
+.cols>.r{flex:1.4 1 420px;min-width:0}
+.dark{background:#11141B;border-radius:14px;padding:20px 22px}
+.dark pre{font-size:13px;line-height:1.7}
+.note{margin:12px 0 0;font-size:14px;color:#4B515C}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.cert{padding:18px 20px;background:#fff;border:1px solid #DAD6CC;border-radius:14px}
+.cert p{margin:0}
+.job{display:flex;flex-wrap:wrap;gap:4px 32px;padding:18px 0;border-top:1px solid #DAD6CC}
+.job .d{margin:0;flex:0 0 200px;font-size:13px;color:#4B515C}
+.job .x{flex:1 1 320px;min-width:0}
+.job p{margin:0}
+#contact{background:#14161B;color:#fff}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<span style="font-family:'Space Grotesk',system-ui,sans-serif;font-weight:600;font-size:18px">Jan Patrick Reyes</span>
+<nav aria-label="Sections">
+<a href="#toolbox">Tools</a>
+<a href="#cases">My work</a>
+<a href="#certs">Certificates</a>
+<a href="#experience">Experience</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="wrap hero">
+<div style="flex:1 1 440px;min-width:0">
+<h1>Hi, I'm Patrick. I build and run email in Salesforce Marketing Cloud.</h1>
+<p>I've worked in email marketing, automation and lead generation for almost four years. Lately that's mostly SFMC: building audiences with SQL, setting up automations and journeys, and checking that the right email reaches the right people.</p>
+<p style="margin-bottom:28px">I also use Claude a lot to speed up the boring parts, like documentation, QA checklists and reports.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a class="btn-primary" href="#cases">See my work</a>
+<a class="btn-ghost" href="#contact">Contact me</a>
+</div>
+</div>
+<div class="codecard" style="flex:1 1 360px;min-width:0">
+<p class="cap mono">AMPscript example</p>
+<pre style="font-size:14px;line-height:1.75">SET @campaignID = AttributeValue("CampaignID")
+SET @activityID = Lookup(
+  "Campaign_Activity_Map",
+  "ActivityID", "CampaignID", @campaignID)
+
+IF EMPTY(@activityID) THEN
+  SET @fullLink = "https://www.google.com"
+ENDIF</pre>
+</div>
+</section>
+
+<section id="toolbox" class="band">
+<div class="wrap" style="padding-top:64px;padding-bottom:64px">
+<h2 style="margin:0 0 32px">Tools I use</h2>
+<div class="cards" id="skills"></div>
+</div>
+</section>
+
+<section id="cases" class="wrap" style="padding-top:80px;padding-bottom:24px">
+<h2 style="margin:0 0 12px">Some of my work</h2>
+<p style="margin:0 0 40px;max-width:640px;color:#3B414C">These are simplified examples of what I do in Marketing Cloud. The names, fields and links are made up, so nothing here comes from a client.</p>
+
+<article id="case-activation">
+<p class="num mono">01 · Journey Builder</p>
+<h3>A welcome journey that stops when it should</h3>
+<div class="cols">
+<div class="l">
+<h4>What was going on</h4>
+<p class="t">New members signed up but never did the first thing they needed to do. One-off emails didn't follow up, and people who had already finished could still get reminders.</p>
+<h4>What I did</h4>
+<ul class="list">
+<li>Used a Data Extension of members who hadn't activated as the journey's entry source, with opt-outs and suppressed contacts taken out.</li>
+<li>Planned three emails, a welcome, a reminder and a last nudge, with waits in between.</li>
+<li>Put a decision split before each send that checks whether the member has activated. If they have, they leave the journey.</li>
+<li>Used approved copy and the reviewed legal footer only, and ran test sends before launch.</li>
+<li>Watched sends, clicks and activations, then adjusted the timing.</li>
+</ul>
+<h4 style="margin-top:20px">How it turned out</h4>
+<p class="t" style="margin-bottom:16px">People stop getting reminders as soon as they activate, and the follow-up runs by itself instead of depending on one-off sends.</p>
+<div class="tags"><span class="tag">Journey Builder</span><span class="tag">Decision splits</span><span class="tag">Suppression</span><span class="tag">Compliance review</span><span class="tag">QA</span></div>
+</div>
+<div class="r" style="overflow-x:auto">
+<table class="grid">
+<caption>Example journey outline</caption>
+<thead><tr><th scope="col">Step</th><th scope="col">Timing</th><th scope="col">Rule</th></tr></thead>
+<tbody>
+<tr><td>Entry source</td><td>Daily refresh</td><td>Members who haven't activated, minus opt-outs and suppressed contacts</td></tr>
+<tr><td>Email 1: welcome</td><td>Right away</td><td>Sent once per member</td></tr>
+<tr><td>Wait, then decision split</td><td>[X days]</td><td>Activated? Yes: exit, goal met. No: keep going</td></tr>
+<tr><td>Email 2: reminder</td><td>After the split</td><td>Only goes to members who still haven't activated</td></tr>
+<tr><td>Wait, then decision split</td><td>[X days]</td><td>Activated? Yes: exit. No: keep going</td></tr>
+<tr><td>Email 3: last nudge</td><td>After the split</td><td>Then they leave the journey</td></tr>
+</tbody>
+</table>
+<p class="note">A generic outline. The timings and names are placeholders.</p>
+</div>
+</div>
+</article>
+
+<article id="case-sql">
+<p class="num mono">02 · Email build and automation</p>
+<h3>Onboarding emails for new sign-ups</h3>
+<div class="cols">
+<div class="l">
+<h4>What was going on</h4>
+<p class="t">New sign-ups needed a short series of emails to help them get started, but the emails went out by hand whenever someone remembered. Some people got them late, or not at all.</p>
+<h4>What I did</h4>
+<ul class="list">
+<li>Planned a short series over the first week: a welcome, a spotlight on one useful feature, and a prompt with one clear next step.</li>
+<li>Built the emails in Content Builder from a reusable template, with personalization and a fallback for when a name is missing.</li>
+<li>Wrote the copy in plain language and kept each part within set length limits, so subject lines, preview text and buttons fit.</li>
+<li>Added a push message as a backup for people who allow push but not email, and checked each person's channel permissions before every send.</li>
+<li>Wrote a SQL query that finds new sign-ups who haven't received the series yet, and ran it in Automation Studio on a schedule.</li>
+<li>Tested with a seed list and checked the links, personalization and unsubscribe footer before going live.</li>
+</ul>
+<h4 style="margin-top:20px">How it turned out</h4>
+<p class="t" style="margin-bottom:16px">New sign-ups get the series on time without anyone sending it by hand.</p>
+<div class="tags"><span class="tag">Email Studio</span><span class="tag">Content Builder</span><span class="tag">AMPscript</span><span class="tag">SQL</span><span class="tag">Push messages</span></div>
+</div>
+<div class="r">
+<div class="dark">
+<pre>SELECT
+  a.UserID,
+  a.EmailAddress,
+  a.FirstName
+FROM New_Signups AS a
+LEFT JOIN Onboarding_Sent AS b
+  ON b.UserID = a.UserID
+WHERE b.UserID IS NULL
+  AND a.SignupDate &gt;= DATEADD(day, -1, GETDATE())</pre>
+</div>
+<div class="dark" style="margin-top:16px">
+<pre>%%[
+  SET @firstName = AttributeValue("FirstName")
+  IF EMPTY(@firstName) THEN
+    SET @firstName = "there"
+  ENDIF
+]%%
+Hi %%=v(@firstName)=%%, welcome!</pre>
+</div>
+<div style="background:#F6F4EF;border:1px solid #DAD6CC;border-radius:14px;padding:18px 22px;margin-top:12px;overflow-x:auto"><p style="margin:0 0 10px;font-size:13px;font-weight:600;color:#4B515C">Preview: what the query returns (made-up rows)</p><table class="grid">
+<thead><tr><th scope="col">UserID</th><th scope="col">EmailAddress</th><th scope="col">FirstName</th></tr></thead>
+<tbody>
+<tr><td>U1001</td><td>ana@example.org</td><td>Ana</td></tr>
+<tr><td>U1002</td><td>sam@example.org</td><td>Sam</td></tr>
+<tr><td>U1003</td><td>lee@example.org</td><td>(blank)</td></tr>
+</tbody>
+</table>
+<p style="margin:16px 0 10px;font-size:13px;font-weight:600;color:#4B515C">Preview: what each person sees</p><div style="background:#FFFFFF;border:1px solid #DAD6CC;border-radius:10px;padding:12px 16px;color:#14161B;font-size:15px">
+<p style="margin:0 0 4px">Hi Ana, welcome!</p>
+<p style="margin:0 0 4px">Hi Sam, welcome!</p>
+<p style="margin:0">Hi there, welcome! <span style="color:#4B515C;font-size:13px">(the blank first name falls back to "there")</span></p>
+</div>
+</div>
+<p class="note">Examples only, with made-up table and field names. The query picks who gets the series, and the snippet handles a missing first name. I use short aliases (a, b, c) so a query is quick to read.</p>
+</div>
+</div>
+</article>
+
+<article id="case-links">
+<p class="num mono">03 · AMPscript</p>
+<h3>Sending people to the right link</h3>
+<div class="cols">
+<div class="l">
+<h4>What was going on</h4>
+<p class="t">People from different campaigns needed to land on different pages, but everyone got the same link. And if a campaign ID was blank or didn't match anything, the link could break.</p>
+<h4>What I did</h4>
+<ul class="list">
+<li>Pulled the campaign ID from the subscriber's row with <code>AttributeValue()</code>.</li>
+<li>The quick way to match it to an activity is a long IF/ELSEIF. That works, but every new campaign means editing the email.</li>
+<li>I'd rather keep the mapping in a small Data Extension and use <code>Lookup()</code>, so a new campaign is just a new row.</li>
+<li>Built the URL with <code>CONCAT()</code>, and if either ID is missing, they go to a default page.</li>
+<li>Wrapped it in <code>RedirectTo()</code> so clicks still get tracked.</li>
+<li>Tested with three kinds of subscribers: a valid ID, an unknown ID and a blank one.</li>
+</ul>
+<h4 style="margin-top:20px">How it turned out</h4>
+<p class="t" style="margin-bottom:16px">Nobody has to touch the email code when a campaign is added, and anyone with a blank or odd ID ends up on a default page, not a dead link.</p>
+<div class="tags"><span class="tag">AMPscript</span><span class="tag">Data Extensions</span><span class="tag">Personalization</span><span class="tag">Link tracking</span><span class="tag">QA</span></div>
+</div>
+<div class="r">
+<div role="group" aria-label="Choose a version" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px">
+<button class="tab" id="tab-v1" aria-pressed="false" type="button">Version 1: IF / ELSEIF</button>
+<button class="tab on" id="tab-v2" aria-pressed="true" type="button">Version 2: Lookup table</button>
+</div>
+<div id="v1" hidden>
+<div class="dark">
+<pre>%%[
+  SET @campaignID = AttributeValue("CampaignID")
+
+  IF @campaignID == "CAMPAIGN_ID_1" THEN
+    SET @activityID = "ACTIVITY_ID_1"
+  ELSEIF @campaignID == "CAMPAIGN_ID_2" THEN
+    SET @activityID = "ACTIVITY_ID_2"
+  ELSEIF @campaignID == "CAMPAIGN_ID_3" THEN
+    SET @activityID = "ACTIVITY_ID_3"
+  ENDIF
+
+  IF NOT EMPTY(@campaignID) AND NOT EMPTY(@activityID) THEN
+    SET @fullLink = CONCAT("https://www.google.com/",
+      @campaignID, "/activity/", @activityID)
+  ELSE
+    SET @fullLink = "https://www.google.com"
+  ENDIF
+]%%
+&lt;a href="%%=RedirectTo(@fullLink)=%%"&gt;View your content&lt;/a&gt;</pre>
+</div>
+<div style="background:#F6F4EF;border:1px solid #DAD6CC;border-radius:14px;padding:18px 22px;margin-top:12px;overflow-x:auto"><p style="margin:0 0 10px;font-size:13px;font-weight:600;color:#4B515C">Preview: the link a reader gets (either version)</p><table class="grid">
+<thead><tr><th scope="col">CampaignID</th><th scope="col">Link in the email</th></tr></thead>
+<tbody>
+<tr><td>CAMPAIGN_ID_2</td><td>https://www.google.com/CAMPAIGN_ID_2/activity/ACTIVITY_ID_2</td></tr>
+<tr><td>(blank or not in the table)</td><td>https://www.google.com</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">Fine for two or three campaigns. It gets messy after that.</p>
+</div>
+<div id="v2">
+<div class="dark">
+<pre>%%[
+  SET @campaignID = AttributeValue("CampaignID")
+  SET @activityID = Lookup("Campaign_Activity_Map",
+    "ActivityID", "CampaignID", @campaignID)
+
+  IF NOT EMPTY(@campaignID) AND NOT EMPTY(@activityID) THEN
+    SET @fullLink = CONCAT("https://www.google.com/",
+      @campaignID, "/activity/", @activityID)
+  ELSE
+    SET @fullLink = "https://www.google.com"
+  ENDIF
+]%%
+&lt;a href="%%=RedirectTo(@fullLink)=%%"&gt;View your content&lt;/a&gt;</pre>
+</div>
+<div style="background:#F6F4EF;border:1px solid #DAD6CC;border-radius:14px;padding:18px 22px;margin-top:12px;overflow-x:auto"><p style="margin:0 0 10px;font-size:13px;font-weight:600;color:#4B515C">Preview: the link a reader gets (either version)</p><table class="grid">
+<thead><tr><th scope="col">CampaignID</th><th scope="col">Link in the email</th></tr></thead>
+<tbody>
+<tr><td>CAMPAIGN_ID_2</td><td>https://www.google.com/CAMPAIGN_ID_2/activity/ACTIVITY_ID_2</td></tr>
+<tr><td>(blank or not in the table)</td><td>https://www.google.com</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note" style="margin-bottom:16px">Adding a campaign means adding a row. The email stays as it is.</p>
+<table class="grid">
+<caption>Example mapping table: Campaign_Activity_Map</caption>
+<thead><tr><th scope="col">CampaignID</th><th scope="col">ActivityID</th></tr></thead>
+<tbody>
+<tr><td>CAMPAIGN_ID_1</td><td>ACTIVITY_ID_1</td></tr>
+<tr><td>CAMPAIGN_ID_2</td><td>ACTIVITY_ID_2</td></tr>
+<tr><td>CAMPAIGN_ID_3</td><td>ACTIVITY_ID_3</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</article>
+
+<article id="case-monitoring">
+<p class="num mono">04 · Day-to-day operations</p>
+<h3>Catching automation errors early</h3>
+<div class="cols">
+<div class="l">
+<h4>What was going on</h4>
+<p class="t">Failed automations and import errors are easy to miss, especially when alerts pile up, and the same problems kept coming back.</p>
+<h4>What I did</h4>
+<ul class="list">
+<li>Followed the error updates that post to Slack and checked automation runs every day.</li>
+<li>Set up a Claude Project that lists today's automation failures in one place, so I can see what needs attention first.</li>
+<li>For each error, worked out the cause, fixed it and reran the step.</li>
+<li>Kept a list of known issues, with the fix written next to each one.</li>
+</ul>
+<h4 style="margin-top:20px">How it turned out</h4>
+<p class="t" style="margin-bottom:16px">Failures show up in Slack and in one daily list, so they get caught early, and repeat errors get fixed faster because the fix is already written down.</p>
+<div class="tags"><span class="tag">Automation Studio</span><span class="tag">Slack</span><span class="tag">Claude Projects</span><span class="tag">Troubleshooting</span><span class="tag">Runbooks</span></div>
+</div>
+<div class="r" style="overflow-x:auto">
+<table class="grid">
+<caption>A few common ones</caption>
+<thead><tr><th scope="col">What you see</th><th scope="col">Usual cause</th><th scope="col">Check first</th></tr></thead>
+<tbody>
+<tr><td>Automation stops at an import step</td><td>File is missing, late or renamed</td><td>Did the file arrive, and does the name match the pattern?</td></tr>
+<tr><td>SQL activity errors out</td><td>Field name, data type or syntax problem</td><td>Run the query on a test Data Extension and compare field types</td></tr>
+<tr><td>Target Data Extension has fewer rows than expected</td><td>Filter is too tight, or the source didn't refresh</td><td>Compare counts with the source, then rerun the step before it</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</article>
+
+<article id="case-claude">
+<p class="num mono">05 · Claude</p>
+<h3>Working with Claude on campaigns</h3>
+<div class="cols">
+<div class="l">
+<h4>What was going on</h4>
+<p class="t">Documentation, QA checklists and results reports took a lot of time, and I ended up doing them a little differently each time.</p>
+<h4>How it turned out</h4>
+<p class="t" style="margin-bottom:16px">My runbooks and checklists look the same every time, reports are easier to share, and routine checks take less effort.</p>
+<div class="tags"><span class="tag">Claude Projects</span><span class="tag">Claude Artifacts</span><span class="tag">Documentation</span><span class="tag">QA</span></div>
+</div>
+<div class="r">
+<h4>What I did</h4>
+<ul class="list">
+<li><strong>Projects:</strong> I keep briefs, SOPs and notes in a Claude Project, so it starts with the right context when I'm drafting or troubleshooting.</li>
+<li><strong>Artifacts:</strong> I build interactive dashboards and HTML reports to show campaign results to the team.</li>
+<li><strong>Drafting:</strong> Claude helps me draft and review SQL, AMPscript, email copy and checklists. I always test in Marketing Cloud and check it myself before anything is used.</li>
+<li><strong>Skills:</strong> I turned routine reviews, like the daily error check, into repeatable steps.</li>
+<li>I only put sample or anonymized data into AI tools.</li>
+</ul>
+</div>
+</div>
+</article>
+
+<article id="case-qa">
+<p class="num mono">06 · QA and testing</p>
+<h3>Checking every campaign before it goes out</h3>
+<div class="cols">
+<div class="l">
+<h4>What was going on</h4>
+<p class="t">Before a send, the people who asked for it need to know it does what they expect. Without a plan, testing turned into a lot of back and forth, details got missed, and emails that looked fine in most inboxes broke in Outlook.</p>
+<h4>What I did</h4>
+<ul class="list">
+<li>Turned each campaign brief into test cases covering the audience, personalization, links and send settings, then sent test emails to a seed list and compared what testers saw with what was expected.</li>
+<li>Built a campaign brief template and a QA checklist template in Google Sheets. The checklist has sheets for email, Marketing Cloud setup, push, journeys and automations, and a peer review, with a result, note and screenshot for every check.</li>
+<li>Checked every email in Outlook, Gmail and Apple Mail, including dark mode, and fixed Outlook problems with table layouts, conditional comments and VML buttons.</li>
+<li>Used my Claude Project to draft test cases from a filled-in brief. I edit them before anyone sees them.</li>
+<li>Tracked what passed and what didn't, fixed issues in Marketing Cloud, retested and got a clear sign-off before scheduling the send.</li>
+</ul>
+<h4 style="margin-top:20px">How it turned out</h4>
+<p class="t" style="margin-bottom:16px">I now start every campaign from the same brief and review it against the same list. Issues get found before launch instead of after, I reuse a small set of tested Outlook fixes in every template, and the sign-off is on record.</p>
+<div class="tags"><span class="tag">UAT</span><span class="tag">QA checklists</span><span class="tag">Campaign briefs</span><span class="tag">Outlook</span><span class="tag">HTML and CSS</span><span class="tag">Claude Projects</span></div>
+</div>
+<div class="r" style="overflow-x:auto">
+<table class="grid">
+<caption>Example UAT checklist</caption>
+<thead><tr><th scope="col">Check</th><th scope="col">What to confirm</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td>Audience</td><td>The count matches the source and suppressed contacts are removed</td><td>[Pass / Fail]</td></tr>
+<tr><td>Personalization</td><td>Names and dynamic content show correctly, including when a field is blank</td><td>[Pass / Fail]</td></tr>
+<tr><td>Links</td><td>Every link goes to the right page and clicks are tracked</td><td>[Pass / Fail]</td></tr>
+<tr><td>Footer and unsubscribe</td><td>The approved footer is there and unsubscribe works</td><td>[Pass / Fail]</td></tr>
+<tr><td>Outlook and dark mode</td><td>Buttons, spacing and images hold up in Outlook and in dark mode</td><td>[Pass / Fail]</td></tr>
+<tr><td>Send settings</td><td>Sender, subject line, preheader and schedule are right</td><td>[Pass / Fail]</td></tr>
+</tbody>
+</table>
+<div class="dark" style="margin-top:20px">
+<pre>&lt;!--[if mso]&gt;
+&lt;v:roundrect xmlns:v="urn:schemas-microsoft-com:vml"
+  xmlns:w="urn:schemas-microsoft-com:office:word"
+  href="https://www.google.com"
+  style="height:44px;width:200px;v-text-anchor:middle;"
+  arcsize="12%" stroke="f" fillcolor="#1E4FD8"&gt;
+  &lt;w:anchorlock/&gt;
+  &lt;center style="color:#ffffff;font-family:Arial,sans-serif;
+    font-size:16px;"&gt;View your content&lt;/center&gt;
+&lt;/v:roundrect&gt;
+&lt;![endif]--&gt;
+&lt;!--[if !mso]&gt;&lt;!--&gt;
+&lt;a href="https://www.google.com"
+  style="background:#1E4FD8;color:#ffffff;display:inline-block;
+  padding:12px 24px;border-radius:6px;text-decoration:none;"&gt;
+  View your content&lt;/a&gt;
+&lt;!--&lt;![endif]--&gt;</pre>
+</div>
+<div style="background:#F6F4EF;border:1px solid #DAD6CC;border-radius:14px;padding:18px 22px;margin-top:12px;overflow-x:auto"><p style="margin:0 0 10px;font-size:13px;font-weight:600;color:#4B515C">Preview: the button as a recipient sees it</p><div style="background:#FFFFFF;border:1px solid #DAD6CC;border-radius:10px;padding:20px;text-align:center">
+<span style="display:inline-block;background:#1E4FD8;color:#FFFFFF;padding:12px 24px;border-radius:6px;font-weight:600;font-size:16px;font-family:Arial,sans-serif">View your content</span>
+</div>
+<p style="margin:10px 0 0;font-size:13px;color:#4B515C">Outlook for Windows shows the VML version, which looks the same. Every other inbox shows the normal link.</p>
+</div>
+<p class="note">Simplified examples I wrote for this page. The real templates are used at work and are not shown. Different Outlook versions behave differently, so I always test. The code is an example of an Outlook button next to a normal one for other inboxes.</p>
+</div>
+</div>
+</article>
+</section>
+
+<section id="certs" class="wrap" style="padding-top:56px;padding-bottom:64px">
+<h2 style="margin:0 0 28px">Certificates</h2>
+<div class="certs" id="certlist"></div>
+</section>
+
+<section id="experience" class="band" style="border-bottom:0">
+<div class="wrap" style="padding-top:56px;padding-bottom:64px">
+<h2 style="margin:0 0 28px">Where I've worked</h2>
+<div id="joblist"></div>
+</div>
+</section>
+
+<section id="contact">
+<div class="wrap" style="padding-top:72px;padding-bottom:72px">
+<h2 style="margin:0 0 12px;max-width:640px">Want to talk?</h2>
+<p style="margin:0 0 28px;max-width:560px;color:#C9CDD8">I'm in the Philippines and I'm looking for Marketing Cloud and marketing operations roles. The easiest way to reach me is email.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px">
+<a class="btn-light" href="mailto:jpreyes1010@yahoo.com">Email me</a>
+<a class="link-light" href="https://www.linkedin.com/in/jan-patrick-reyes-a8b41b238/">LinkedIn</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="wrap" style="padding-top:24px;padding-bottom:40px">
+<p style="margin:0;font-size:13px;color:#4B515C">The examples on this page use made-up data and example links. Nothing here comes from a client.</p>
+</footer>
+
+<script>
+(function () {
+  var skills = [
+    ['Marketing Cloud', 'Email Studio, Journey Builder, Automation Studio, Contact Builder, Content Builder, Data Extensions and CloudPages'],
+    ['Code', 'SQL, AMPscript, and HTML and CSS for email templates and dynamic content'],
+    ['Campaign work', 'Segmentation, building audiences, A/B tests, QA before sending, and unsubscribe handling'],
+    ['Reporting', 'Tracking reports, watching for automation and Data Extension errors, and looking at how campaigns performed'],
+    ['CRM and lead tools', 'Salesforce, HubSpot, ZoomInfo, Seamless.AI, Hunter.IO and LinkedIn Sales Navigator'],
+    ['Claude', 'Projects and Artifacts for documentation, dashboards, QA checklists and campaign planning']
+  ];
+  var certs = [
+    ['HubSpot Marketing Software Certification', 'HubSpot'],
+    ['HubSpot Email Marketing Certification', 'HubSpot'],
+    ['AI Fluency Framework & Foundations', 'Anthropic · November 2026'],
+    ['Claude 101', 'Anthropic · November 2026']
+  ];
+  var jobs = [
+    ['Apr 2025 – Jan 2026', 'Marketing Operations Specialist, SFMC · Infinit-o', 'Ran Marketing Cloud day to day for a client, from audience data to sends and reporting.'],
+    ['Mar 2023 – Aug 2024', 'Marketing Associate · Daxko (Flat Planet)', 'HubSpot and Salesforce CRM, automated email campaigns and lead generation.'],
+    ['Jul 2022 – Feb 2023', 'Sales and Marketing Representative (HubSpot Marketing Hub) · Rush Technologies', 'HubSpot campaigns, nurturing leads and following up for sales.']
+  ];
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  var s = document.getElementById('skills');
+  skills.forEach(function (x) {
+    var c = el('div', 'card');
+    c.appendChild(el('h3', '', x[0]));
+    c.appendChild(el('p', '', x[1]));
+    s.appendChild(c);
+  });
+  var cl = document.getElementById('certlist');
+  certs.forEach(function (x) {
+    var c = el('div', 'cert');
+    var a = el('p', '', x[0]); a.style.fontWeight = '600'; a.style.marginBottom = '4px';
+    var b = el('p', '', x[1]); b.style.fontSize = '14px'; b.style.color = '#4B515C';
+    c.appendChild(a); c.appendChild(b);
+    cl.appendChild(c);
+  });
+  var jl = document.getElementById('joblist');
+  jobs.forEach(function (x) {
+    var j = el('div', 'job');
+    j.appendChild(el('p', 'd mono', x[0]));
+    var w = el('div', 'x');
+    var r = el('p', '', x[1]); r.style.fontWeight = '600';
+    var n = el('p', '', x[2]); n.style.color = '#3B414C';
+    w.appendChild(r); w.appendChild(n);
+    j.appendChild(w);
+    jl.appendChild(j);
+  });
+  var t1 = document.getElementById('tab-v1'), t2 = document.getElementById('tab-v2');
+  var p1 = document.getElementById('v1'), p2 = document.getElementById('v2');
+  function pick(v) {
+    var one = v === 1;
+    p1.hidden = !one; p2.hidden = one;
+    t1.classList.toggle('on', one); t2.classList.toggle('on', !one);
+    t1.setAttribute('aria-pressed', String(one));
+    t2.setAttribute('aria-pressed', String(!one));
+  }
+  t1.addEventListener('click', function () { pick(1); });
+  t2.addEventListener('click', function () { pick(2); });
+})();
+</script>
+</body>
+</html>
